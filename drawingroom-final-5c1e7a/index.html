@@ -3,274 +3,434 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Drawingroom: Final Project Documentation | David Noh</title>
-  <meta name="description" content="Drawingroom, an AR drawing tool that turns pencil drawings into brushes for drawing in space. Final project documentation for Drawing for Designers and Engineers." />
-  <meta name="robots" content="noindex, nofollow" />
+  <title>Drawingroom — David Noh</title>
+  <meta name="description" content="Drawingroom is an AR drawing tool that turns pencil drawings from a sketchbook into brushes for drawing in space." />
+  <link rel="canonical" href="https://davidnoh.com/drawingroom-final-5c1e7a/">
   <meta name="author" content="David Noh">
   <meta name="theme-color" content="#101010">
   <meta name="color-scheme" content="dark">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:site_name" content="David Noh">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Drawingroom — David Noh">
+  <meta property="og:description" content="An AR drawing tool that turns pencil drawings from a sketchbook into brushes for drawing in space.">
+  <meta property="og:url" content="https://davidnoh.com/drawingroom-final-5c1e7a/">
+  <meta property="og:image" content="https://davidnoh.com/assets/img/Projects/drawingroom/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon/Logo%20v2%20Black%20Bkg.png">
   <link rel="apple-touch-icon" href="../assets/favicon/Logo%20v2%20Black%20Bkg.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="../assets/fonts/Futura100-Bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="Fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css?v=6e71ec2f">
   <script>document.documentElement.classList.add("js");</script>
   <script src="../js/main.js?v=942d611e" defer></script>
   <style>
-    .dr-wrap { padding-bottom: 5rem; }
-    .dr-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.6rem; font-size: .9rem; color: var(--text-3); }
-    .dr-meta b { color: var(--text-2); font-weight: 500; }
-    .dr-toc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.8rem; }
-    .dr-toc a { font-size: .85rem; color: var(--text-2); border: 1px solid var(--line-hi); padding: .35rem .8rem; text-decoration: none; }
-    .dr-toc a:hover { color: var(--text); border-color: var(--text); }
-    .dr-section { margin-top: clamp(3.5rem, 8vh, 6rem); scroll-margin-top: calc(var(--header-height) + 16px); }
-    .dr-section > .label { margin-bottom: .6rem; }
-    .dr-section > h2 { margin-bottom: .6rem; }
-    .dr-section > p, .dr-prose p { max-width: 66ch; color: var(--text-2); margin-bottom: 1.1rem; line-height: 1.6; }
-    .dr-prose h3 { margin: 1.6rem 0 .4rem; font-size: 1.05rem; }
-    .dr-prose ul { max-width: 66ch; color: var(--text-2); line-height: 1.6; padding-left: 1.2rem; margin-bottom: 1.1rem; }
-    .dr-quote { border-left: 2px solid var(--accent); padding-left: 1rem; font-style: italic; color: var(--text); max-width: 60ch; margin: 1.2rem 0 1.6rem; }
-    .dr-figure { margin: 1.4rem 0 0; }
-    .dr-figure img, .dr-figure video { width: 100%; height: auto; display: block; background: #000; }
-    .dr-figure figcaption, .dr-grid figcaption { font-size: .82rem; color: var(--text-3); margin-top: .5rem; line-height: 1.45; }
-    .dr-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; align-items: start; }
-    .dr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
-    .dr-grid figure { margin: 0; }
-    .dr-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: var(--bg-card); }
-    .dr-grid a:hover img { opacity: .85; }
-    .dr-grid.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-    .dr-grid.wide img { aspect-ratio: 4 / 3; }
-    .dr-vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
-    .dr-vids figure { margin: 0; }
-    .dr-vids video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #000; }
-    .dr-vids figcaption { font-size: .82rem; color: var(--text-3); margin-top: .5rem; line-height: 1.45; }
-    .dr-steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
-    .dr-steps div { border-top: 1px solid var(--line-hi); padding-top: .8rem; color: var(--text-2); font-size: .92rem; line-height: 1.5; }
-    .dr-steps div::before { counter-increment: s; content: "0" counter(s); display: block; font-family: var(--font-display); color: var(--accent-bright); margin-bottom: .3rem; }
-    .dr-steps b { color: var(--text); font-weight: 500; }
-    .dr-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-    .dr-note { font-size: .85rem; color: var(--text-3); }
+    /* Drawingroom's own look (crayon colours, rounded cards, Fredoka) sits
+       inside the site's system: dark ground, hairlines, Futura, numerals. */
+    @font-face {
+      font-family: "Fredoka";
+      src: url("Fredoka-latin.woff2") format("woff2");
+      font-weight: 300 700;
+      font-display: swap;
+    }
+    .dr {
+      --cream: #F4EFE3;
+      --ink: #1d1d1d;
+      --blue: #4C6BFF;
+      --yellow: #FFD83D;
+      --red: #FF5B4F;
+      --green: #39C56E;
+      --purple: #A078FF;
+      --pink: #FF7CC2;
+      --dr-font: "Fredoka", var(--font-ui);
+      --gap: 12px;
+    }
+
+    /* ── hero: a room you can draw in ── */
+    .dr-hero {
+      position: relative;
+      min-height: calc(100svh - var(--header-height));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      cursor: crosshair;
+      touch-action: pan-y;
+      -webkit-user-select: none; user-select: none;
+    }
+    .dr-hero.is-trail { touch-action: none; }
+    .dr-room { position: absolute; inset: 0; }
+    /* viewfinder corners, like the window the glasses give you */
+    .dr-fov {
+      position: absolute; inset: 14px; pointer-events: none;
+      --c: var(--line-hi); --l: 22px;
+      background:
+        linear-gradient(var(--c), var(--c)) top left / var(--l) 1px,
+        linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+        linear-gradient(var(--c), var(--c)) top right / var(--l) 1px,
+        linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+        linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px,
+        linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+        linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px,
+        linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+      background-repeat: no-repeat;
+    }
+    .dr-stamp {
+      position: absolute;
+      translate: -50% -50%;
+      rotate: var(--r, 0deg);
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5)) brightness(var(--b, 1));
+      animation: dr-pop .32s var(--ease-spring) both;
+    }
+    .dr-stamp.is-seed { animation: dr-pop .5s var(--ease-spring) both, dr-bob 7s ease-in-out infinite; animation-delay: var(--delay, 0s), var(--delay, 0s); }
+    @keyframes dr-pop { from { scale: .4; opacity: 0; } to { scale: 1; opacity: 1; } }
+    @keyframes dr-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    .dr-hero-text { position: relative; pointer-events: none; padding-top: clamp(48px, 9vh, 110px); }
+    .dr-hero-text h1 {
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.75rem, min(9vw, 17svh), 7rem);
+      line-height: .92;
+      letter-spacing: -.03em;
+    }
+    .dr-hero-text h1 span { color: var(--accent); }
+    .dr-hero-text .dr-lead {
+      margin-top: 24px; max-width: 26ch;
+      font-size: clamp(1.125rem, 2.2vw, 1.5rem); line-height: 1.4; color: var(--text-2);
+    }
+
+    /* the hand menu */
+    .dr-menu { position: relative; padding-block: 28px clamp(28px, 5vh, 48px); }
+    .dr-menu-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    .dr-box, .dr-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dr-pick {
+      width: 52px; height: 52px; padding: 6px;
+      background: rgba(16, 16, 16, .82); border: 2px solid var(--c, var(--blue)); border-radius: 16px;
+      cursor: pointer; transition: transform var(--ease), background var(--ease);
+    }
+    .dr-pick img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .dr-pick:hover { transform: translateY(-3px) rotate(-4deg); }
+    .dr-pick[aria-pressed="true"] { background: var(--c, var(--blue)); transform: translateY(-4px) scale(1.06); }
+    .dr-pill {
+      font-family: var(--dr-font); font-weight: 600; font-size: 1rem; line-height: 1;
+      color: var(--c, var(--blue)); background: rgba(16, 16, 16, .82);
+      border: 2px solid var(--c, var(--blue)); border-radius: 999px;
+      padding: .5rem 1rem; cursor: pointer; transition: transform var(--ease), background var(--ease), color var(--ease);
+    }
+    button.dr-pill:hover { transform: translateY(-2px); }
+    .dr-pill[aria-pressed="true"] { background: var(--c, var(--blue)); color: var(--ink); }
+    .dr-hint { margin-top: 14px; font-family: var(--dr-font); font-size: .95rem; color: var(--text-3); pointer-events: none; }
+    .dr-pick:focus-visible, .dr-pill:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+    /* ── sections ── */
+    .dr-section { position: relative; padding-block: clamp(64px, 11vh, 128px); border-bottom: 1px solid var(--line); scroll-margin-top: var(--header-height); }
+    .dr-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: clamp(28px, 5vh, 52px); }
+    .dr-head .dr-num { font-family: var(--font-display); font-weight: 700; font-size: .95rem; color: var(--accent-bright); letter-spacing: .08em; }
+    .dr-head h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.6rem); letter-spacing: -.02em; line-height: 1; }
+    .dr-head::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
+    .dr-big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.05; letter-spacing: -.02em; max-width: 14ch; }
+    .dr-big em { font-style: normal; color: var(--accent-bright); }
+    .dr-p { margin-top: 22px; max-width: 44ch; color: var(--text-2); line-height: 1.6; }
+    .dr-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
+    .dr-deco { position: absolute; pointer-events: none; height: auto; rotate: var(--r, 0deg); filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5)); z-index: 2; }
+
+    /* the intro card from the app */
+    .dr-card { position: relative; max-width: 460px; margin-inline: auto; rotate: -2deg; }
+    .dr-card::before { content: ""; position: absolute; inset: 0; background: var(--yellow); border-radius: 30px; rotate: 5deg; translate: 14px 10px; }
+    .dr-card-in {
+      position: relative; background: var(--cream); color: #2B3FD6;
+      border: 5px solid var(--blue); border-radius: 30px;
+      padding: clamp(26px, 4vw, 44px) clamp(22px, 3.5vw, 40px); text-align: center; font-family: var(--dr-font);
+    }
+    .dr-word { font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; letter-spacing: -.01em; }
+    .dr-word span:nth-child(6n+1) { color: var(--red); }
+    .dr-word span:nth-child(6n+2) { color: #F2B600; }
+    .dr-word span:nth-child(6n+3) { color: var(--green); }
+    .dr-word span:nth-child(6n+4) { color: var(--blue); }
+    .dr-word span:nth-child(6n+5) { color: var(--purple); }
+    .dr-word span:nth-child(6n+6) { color: var(--pink); }
+    .dr-card-big { margin-top: 16px; font-weight: 600; font-size: clamp(1.1rem, 2.2vw, 1.4rem); line-height: 1.3; }
+    .dr-card-sm { margin-top: 18px; font-size: .9rem; opacity: .7; }
+    .dr-dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+    .dr-dots i { width: 8px; height: 8px; border-radius: 50%; background: #2B3FD6; opacity: .25; }
+    .dr-dots i:first-child { opacity: 1; }
+
+    /* the drawings */
+    .dr-page { rotate: -2deg; box-shadow: 0 24px 60px rgba(0, 0, 0, .55); }
+    .dr-page img { width: 100%; height: auto; display: block; }
+    .dr-brushes { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 2vw, 22px); align-items: center; justify-items: center; }
+    .dr-brushes img { width: 100%; max-width: 130px; height: 110px; object-fit: contain; rotate: var(--r, 0deg); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .5)); transition: rotate .5s var(--ease-spring), scale .5s var(--ease-spring); }
+    .dr-brushes img:hover { rotate: calc(var(--r, 0deg) + 14deg); scale: 1.12; }
+    .dr-count { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+    .dr-count b { font-family: var(--font-display); font-size: clamp(3.4rem, 8vw, 6rem); line-height: .8; }
+    .dr-count span { color: var(--text-2); max-width: 16ch; line-height: 1.3; }
+
+    /* process */
+    .dr-board img { width: 100%; height: auto; display: block; }
+    .dr-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; padding: 0; border-top: 1px solid var(--line-hi); }
+    .dr-steps li { list-style: none; padding: 16px 12px 0 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 2vw, 1.35rem); }
+    .dr-steps li span { display: block; font-size: .8rem; letter-spacing: .1em; color: var(--accent-bright); margin-bottom: 6px; }
+    .dr-more { display: inline-block; margin-top: 28px; color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+
+    /* tool */
+    .dr-cloud { display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px; }
+    .dr-cloud .dr-pill { cursor: default; font-size: clamp(1rem, 2vw, 1.25rem); padding: .55rem 1.1rem; rotate: var(--r, 0deg); background: transparent; }
+    .dr-reel { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--gap); margin-top: 20px; }
+    .dr-reel video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #000; }
+    .dr-reel figure { position: relative; margin: 0; }
+    .dr-tag { position: absolute; top: 10px; left: 10px; z-index: 1; font-family: var(--dr-font); font-weight: 600; font-size: .8rem; color: var(--ink); background: var(--yellow); border-radius: 999px; padding: .2rem .6rem; pointer-events: none; }
+    .dr-sub { margin-top: clamp(40px, 7vh, 72px); }
+
+    /* exhibition mosaic */
+    .dr-mosaic { position: relative; }
+    .dr-grid {
+      --u: calc((min(var(--container), 100vw - (var(--pad) * 2)) - (var(--gap) * 3)) / 4);
+      display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: var(--u); gap: var(--gap);
+    }
+    .dr-grid a { display: block; overflow: hidden; background: var(--bg-card); }
+    .dr-grid img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); display: block; transition: transform .6s var(--ease-spring); }
+    .dr-grid a:hover img { transform: scale(1.04); }
+    .dr-grid .g-a { grid-column: span 2; grid-row: span 2; }
+    .dr-grid .g-b { grid-row: span 2; }
+    .dr-line { margin-bottom: clamp(24px, 4vh, 40px); color: var(--text-2); max-width: 46ch; line-height: 1.6; }
+
+    /* reflection */
+    .dr-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); padding: 0; }
+    .dr-notes li { list-style: none; }
+    .dr-notes img { height: 84px; width: auto; rotate: var(--r, 0deg); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .5)); margin-bottom: 22px; }
+    .dr-notes p { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 2.1vw, 1.55rem); line-height: 1.2; letter-spacing: -.01em; }
+    .dr-notes small { display: block; margin-top: 12px; font-size: .92rem; color: var(--text-2); line-height: 1.5; font-family: var(--font-ui); font-weight: 400; letter-spacing: 0; }
+
+    .dr main { overflow-x: clip; }
+    .dr-end { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .9rem; }
+    .dr-end a { color: var(--text-2); }
+
+    @media (max-width: 820px) {
+      .dr-split { grid-template-columns: 1fr; }
+      .dr-grid { --u: calc((100vw - (var(--pad) * 2) - var(--gap)) / 2); grid-template-columns: repeat(2, 1fr); }
+      .dr-notes { grid-template-columns: 1fr; }
+      .dr-steps { grid-template-columns: repeat(2, 1fr); row-gap: 8px; }
+      .dr-reel { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+      .dr-reel figure { scroll-snap-align: center; }
+      .dr-deco { display: none; }
+      .dr-hero-text .dr-lead { max-width: 22ch; }
+      .dr-hero { min-height: max(calc(100svh - var(--header-height)), 880px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dr-stamp, .dr-stamp.is-seed { animation: none; }
+    }
   </style>
 </head>
 
-<body class="about">
+<body class="about dr">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="../index.html" aria-label="David Noh, home">
+      <a class="brand" href="../index.html" aria-label="David Noh — home">
         <img class="brand-logo" src="../assets/icons/Logo%20v2%20White%20Trans.png" alt="" width="458" height="688" />
       </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="../Video/index.html">Films</a>
+        <a href="../Photos/index.html">Photo</a>
+        <a href="../XR/index.html" class="is-section">XR</a>
+        <a href="../About/about.html">About</a>
+      </nav>
     </div>
   </header>
 
-  <main id="main" class="about-page dr-wrap">
-    <section class="about-hero">
-      <div class="container">
-        <p class="label">Final Project · Drawing for Designers and Engineers · NYU Tandon</p>
-        <h1>Drawingroom<span>.</span></h1>
-        <p class="about-lead">An AR drawing tool that lets people play with my drawings as though they were a kid again. Pencil flowers, stems and leaves from my sketchbook become a palette of brushes, and visitors stamp and trail them through the room to make a new drawing in space.</p>
-        <div class="dr-meta">
-          <span><b>Exhibited</b> Class show, December 11, 2026</span>
-          <span><b>Medium</b> Pencil on paper, AR (XREAL Air 2 Ultra + Beam Pro, built in Unity)</span>
-          <span><b>Format</b> Interactive booth</span>
+  <main id="main">
+
+    <!-- HERO: stamp and trail the drawings, like in the glasses -->
+    <section class="dr-hero" id="room" aria-labelledby="dr-title">
+      <div class="dr-room" aria-hidden="true"></div>
+      <div class="dr-fov" aria-hidden="true"></div>
+
+      <div class="container dr-hero-text">
+        <p class="label">AR drawing tool · Drawing for Designers and Engineers · 2026</p>
+        <h1 id="dr-title">Drawingroom<span>.</span></h1>
+        <p class="dr-lead">Draw in the air with drawings that were made on paper.</p>
+      </div>
+
+      <div class="container dr-menu">
+        <div class="dr-menu-row">
+          <div class="dr-box" role="group" aria-label="Pick a drawing">
+            <button class="dr-pick" type="button" data-pick="daisy" aria-pressed="true" style="--c:var(--yellow)"><img src="stamps/daisy.webp" alt="Daisy"></button>
+            <button class="dr-pick" type="button" data-pick="flower" aria-pressed="false" style="--c:var(--red)"><img src="stamps/flower.webp" alt="Four-petal flower"></button>
+            <button class="dr-pick" type="button" data-pick="bloom" aria-pressed="false" style="--c:var(--pink)"><img src="stamps/bloom.webp" alt="Bloom"></button>
+            <button class="dr-pick" type="button" data-pick="poppy" aria-pressed="false" style="--c:var(--purple)"><img src="stamps/poppy.webp" alt="Poppy"></button>
+            <button class="dr-pick" type="button" data-pick="pansy" aria-pressed="false" style="--c:var(--blue)"><img src="stamps/pansy.webp" alt="Pansy"></button>
+            <button class="dr-pick" type="button" data-pick="sprig" aria-pressed="false" style="--c:var(--green)"><img src="stamps/sprig.webp" alt="Sprig"></button>
+            <button class="dr-pick" type="button" data-pick="leaf" aria-pressed="false" style="--c:var(--green)"><img src="stamps/leaf.webp" alt="Leaf"></button>
+            <button class="dr-pick" type="button" data-pick="stem" aria-pressed="false" style="--c:var(--yellow)"><img src="stamps/stem.webp" alt="Stem"></button>
+          </div>
+          <div class="dr-tools" role="group" aria-label="Tools">
+            <button class="dr-pill" type="button" data-mode="stamp" aria-pressed="true" style="--c:var(--blue)">stamp</button>
+            <button class="dr-pill" type="button" data-mode="trail" aria-pressed="false" style="--c:var(--pink)">trail</button>
+            <button class="dr-pill" type="button" data-act="undo" style="--c:var(--yellow)">undo</button>
+            <button class="dr-pill" type="button" data-act="clear" style="--c:var(--red)">clear</button>
+          </div>
         </div>
-        <nav class="dr-toc" aria-label="On this page">
-          <a href="#concept">Concept</a>
-          <a href="#drawings">The drawings</a>
-          <a href="#process">Process</a>
-          <a href="#tool">The tool</a>
-          <a href="#exhibition">Exhibition</a>
-          <a href="#videos">Videos</a>
-          <a href="#reflection">Reflection</a>
-        </nav>
+        <p class="dr-hint">pick a drawing, then tap, click or drag anywhere up here</p>
       </div>
     </section>
 
-    <div class="container">
-
-      <figure class="dr-figure">
-        <a href="photos/IMG_9462.jpg"><img src="photos/IMG_9462-web.webp" alt="A visitor wearing the AR glasses pinches the air while the monitor behind them shows the flowers they are drawing" width="787" height="1400" style="max-height:80vh;object-fit:cover;object-position:50% 45%;aspect-ratio:16/9"></a>
-        <figcaption>A visitor drawing with Drawingroom at the class show. The monitor mirrors what they see through the glasses.</figcaption>
-      </figure>
-
-      <!-- CONCEPT -->
-      <section class="dr-section" id="concept">
-        <p class="label">01 · Concept</p>
-        <h2>Drawing with drawings</h2>
-        <div class="dr-prose">
-          <p>Drawingroom started from a question: what happens to a drawing when it becomes a repeatable mark? Instead of a line or a brush, the tool draws with things I have already drawn. One small pencil flower, picked from a palette and repeated through space, becomes a bouquet, a vine or a wall of petals that you can walk around.</p>
-          <p>The project grew out of two things I care about. One is the way kids play with drawing, like the strange Lego floor plans my sister and I built that made no sense to anyone but us. The other is keeping drawings: sketchbook pages usually get closed and forgotten, and here they become something you can step inside and keep adding to.</p>
-          <p>The drawings stay flat, like paper cutouts floating at different depths and angles. I chose not to turn them into full 3D models so they keep the pencil line, the paper and the slightly imperfect edges of the sketchbook.</p>
-          <p class="dr-quote">"I'm creating an AR drawing tool that turns my hand-drawn motifs into a personal brush palette. By repeating and arranging these drawings in three-dimensional space, I'll explore how small, handmade images can become immersive compositions."</p>
+    <!-- 01 CONCEPT -->
+    <section class="dr-section" id="concept">
+      <div class="container">
+        <div class="dr-head"><span class="dr-num">01</span><h2>Concept</h2></div>
+        <div class="dr-split">
+          <div>
+            <p class="dr-big">What happens to a drawing when it becomes a <em>repeatable mark?</em></p>
+            <p class="dr-p">Drawingroom draws with things I've already drawn. Pencil flowers from my sketchbook become a palette of brushes, and you stamp and trail them through the room like a kid playing with cutouts. The drawings stay flat, with their pencil lines and paper edges.</p>
+          </div>
+          <div class="dr-card">
+            <div class="dr-card-in">
+              <p class="dr-word" aria-label="drawingroom"><span>d</span><span>r</span><span>a</span><span>w</span><span>i</span><span>n</span><span>g</span><span>r</span><span>o</span><span>o</span><span>m</span></p>
+              <p class="dr-card-big">draw in the air using drawings that were made on paper</p>
+              <p class="dr-card-sm">pinch to continue</p>
+              <div class="dr-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- DRAWINGS -->
-      <section class="dr-section" id="drawings">
-        <p class="label">02 · The drawings</p>
-        <h2>One sketchbook page, eight brushes</h2>
-        <p>The final palette is a single page of pencil drawings: four flowers, a small sprig, a poppy, a stem and a leaf. I kept the set to flowers, stems and leaves so visitors had a clear theme to build with: they could make a bouquet, a garden or a vine. Each drawing was cut out with its pencil line and a thin paper edge left on, so it still reads as a piece of paper when it floats in the room.</p>
-        <div class="dr-two">
-          <figure class="dr-figure">
+    <!-- 02 DRAWINGS -->
+    <section class="dr-section" id="drawings">
+      <div class="container">
+        <div class="dr-head"><span class="dr-num">02</span><h2>The drawings</h2></div>
+        <div class="dr-split">
+          <figure class="dr-page">
             <img src="sketchbook-page.webp" alt="Sketchbook page with eight pencil drawings of flowers, a stem and a leaf above the word Drawingroom in script" width="2576" height="1932" loading="lazy">
-            <figcaption>The sketchbook page. The same page sat on the table at the booth and worked as the marker for the scan feature.</figcaption>
           </figure>
-          <figure class="dr-figure">
-            <img src="flower-cutouts.webp" alt="The eight drawings cut out as cream paper stamps on a dark background" width="1600" height="800" loading="lazy">
-            <figcaption>The eight drawings cut out as stamps: pencil line kept, paper edge around each.</figcaption>
-          </figure>
+          <div>
+            <p class="dr-count"><b>8</b><span>brushes, cut from one sketchbook page</span></p>
+            <div class="dr-brushes">
+              <img src="stamps/flower.webp" alt="Four-petal flower cutout" style="--r:-6deg" loading="lazy">
+              <img src="stamps/daisy.webp" alt="Daisy cutout" style="--r:8deg" loading="lazy">
+              <img src="stamps/sprig.webp" alt="Sprig cutout" style="--r:-3deg" loading="lazy">
+              <img src="stamps/poppy.webp" alt="Poppy cutout" style="--r:5deg" loading="lazy">
+              <img src="stamps/pansy.webp" alt="Pansy cutout" style="--r:10deg" loading="lazy">
+              <img src="stamps/stem.webp" alt="Stem cutout" style="--r:-8deg" loading="lazy">
+              <img src="stamps/leaf.webp" alt="Leaf cutout" style="--r:12deg" loading="lazy">
+              <img src="stamps/bloom.webp" alt="Bloom cutout" style="--r:-10deg" loading="lazy">
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- PROCESS -->
-      <section class="dr-section" id="process">
-        <p class="label">03 · Process</p>
-        <h2>From sketch to cutout to space</h2>
-        <p>Before the flowers, I tested the idea with a bottle, a fish and a shell (Drawing 11: Combining Analog and Digital Tools). Each pencil sketch was scanned, traced into a vector in Illustrator and rebuilt as a 2&nbsp;mm paper-cutout object. That test settled the look of the project: flat, thick-paper charms rather than sculpted 3D models.</p>
-        <figure class="dr-figure">
-          <a href="../drawingroom-80ec84/process-board.jpg"><img src="../drawingroom-80ec84/process-board.webp" alt="Process board showing a bottle, fish and shell moving from pencil sketch to cleaned scan, vector, paper cutout, and a spatial composition" width="2400" height="1345" loading="lazy"></a>
-          <figcaption>Process board from Drawing 11: analog sketch, cleaned scan, Illustrator vector, paper cutout, repeated in space. <a class="dr-link" href="../drawingroom-80ec84/">See the 3D motifs and files</a>.</figcaption>
-        </figure>
-        <div class="dr-steps">
-          <div><b>Sketch.</b> Small motifs drawn in pencil in my sketchbook, kept loose and personal.</div>
-          <div><b>Cut out.</b> Photographed and separated from the page, keeping the line and a paper edge.</div>
-          <div><b>Palette.</b> The cutouts go into a "treasure box" menu that floats over your left hand.</div>
-          <div><b>Draw in space.</b> Pinch to stamp one drawing, or drag to trail a line of them through the room.</div>
-        </div>
-        <div class="dr-prose">
-          <h3>Decisions drawing helped me make</h3>
-          <ul>
-            <li><b>Stamp versus trail.</b> Round, complete shapes like the daisy and the bloom work as single stamps. Long shapes like the stem and the leaf read better repeated in a trail, where spacing turns them into a vine.</li>
-            <li><b>Flat versus thick.</b> Flat cutouts disappear when seen edge-on, so I added a "thick" option that gives each drawing a paper-coloured edge, like cut card.</li>
-            <li><b>Angle follows the hand.</b> Each drawing turns with your hand as you place it, so you can build up a form, like a box or a bouquet, without walking around it.</li>
-            <li><b>Theme.</b> Earlier tests mixed objects, animals and placeholder shapes. Narrowing the palette to flowers gave visitors an obvious thing to make.</li>
-          </ul>
-        </div>
-      </section>
+    <!-- 03 PROCESS -->
+    <section class="dr-section" id="process">
+      <img class="dr-deco" src="stamps/leaf.webp" alt="" style="width:64px;right:6%;top:36px;--r:28deg" loading="lazy">
+      <div class="container">
+        <div class="dr-head"><span class="dr-num">03</span><h2>Process</h2></div>
+        <a class="dr-board" href="../drawingroom-80ec84/process-board.jpg"><img src="../drawingroom-80ec84/process-board.webp" alt="Process board showing a bottle, fish and shell moving from pencil sketch to cleaned scan, vector, paper cutout, and a spatial composition" width="2400" height="1345" loading="lazy"></a>
+        <ol class="dr-steps">
+          <li><span>01</span>Sketch</li>
+          <li><span>02</span>Cut out</li>
+          <li><span>03</span>Palette</li>
+          <li><span>04</span>Draw in space</li>
+        </ol>
+        <a class="dr-more" href="../drawingroom-80ec84/">The first test: a bottle, a fish and a shell in 3D &rarr;</a>
+      </div>
+    </section>
 
-      <!-- TOOL -->
-      <section class="dr-section" id="tool">
-        <p class="label">04 · The tool</p>
-        <h2>How Drawingroom works</h2>
-        <div class="dr-prose">
-          <p>Visitors wear XREAL Air 2 Ultra glasses connected to a Beam Pro, which runs the app. There's no controller: the glasses track both hands. The left hand holds the menu and the right hand draws, with a setting to swap for left-handed visitors.</p>
-          <ul>
-            <li><b>Intro cards</b> walk first-time visitors through the menu, pinching, stamp and trail, and editing.</li>
-            <li><b>Treasure box:</b> pick a drawing from the palette over your palm.</li>
-            <li><b>Stamp and trail:</b> pinch to place one drawing, or hold the pinch and move to leave a trail.</li>
-            <li><b>Edit, erase and undo</b> to move, turn, resize or remove pieces.</li>
-            <li><b>Scan from the sketchbook:</b> box a drawing on the real page and its cutout lifts off the paper into your box. The cutouts are prepared in advance; the glasses recognise the page and work out which drawing you picked.</li>
-            <li><b>Spectator view:</b> what the visitor sees is mirrored to the monitor, so people waiting can watch the drawing grow.</li>
-          </ul>
-          <p class="dr-note">Built in Unity 6 with the XREAL SDK, XR Hands and AR Foundation.</p>
+    <!-- 04 TOOL -->
+    <section class="dr-section" id="tool">
+      <div class="container">
+        <div class="dr-head"><span class="dr-num">04</span><h2>The tool</h2></div>
+        <div class="dr-split">
+          <div>
+            <p class="dr-big">No controller. Just hands.</p>
+            <p class="dr-p">Your left hand holds the menu and your right hand draws. XREAL Air 2 Ultra glasses and a Beam Pro, built in Unity.</p>
+          </div>
+          <div class="dr-cloud" aria-label="What you can do">
+            <span class="dr-pill" style="--c:var(--blue);--r:-3deg">stamp</span>
+            <span class="dr-pill" style="--c:var(--pink);--r:2deg">trail</span>
+            <span class="dr-pill" style="--c:var(--green);--r:-1deg">edit</span>
+            <span class="dr-pill" style="--c:var(--red);--r:3deg">erase</span>
+            <span class="dr-pill" style="--c:var(--yellow);--r:-2deg">undo</span>
+            <span class="dr-pill" style="--c:var(--purple);--r:2deg">scan from the sketchbook</span>
+            <span class="dr-pill" style="--c:var(--yellow);--r:-3deg">flat / thick</span>
+            <span class="dr-pill" style="--c:var(--blue);--r:1deg">photo</span>
+          </div>
         </div>
-        <div class="dr-vids">
-          <figure>
-            <video src="video/IMG_6187.mp4" poster="video/IMG_6187.webp" controls playsinline preload="none"></video>
-            <figcaption>Through the lens: the menu and treasure box floating over the hand.</figcaption>
-          </figure>
-          <figure>
-            <video src="video/IMG_6189.mp4" poster="video/IMG_6189.webp" controls playsinline preload="none"></video>
-            <figcaption>Through the lens: drawing flowers into the room.</figcaption>
-          </figure>
-          <figure>
-            <video src="video/IMG_6186.mp4" poster="video/IMG_6186.webp" controls playsinline preload="none"></video>
-            <figcaption>Through the lens: stamps building up around the menu.</figcaption>
-          </figure>
-          <figure>
-            <video src="video/IMG_6188.mp4" poster="video/IMG_6188.webp" controls playsinline preload="none"></video>
-            <figcaption>Through the lens: switching tools on the hand menu.</figcaption>
-          </figure>
+        <p class="label dr-sub">Through the lens</p>
+        <div class="dr-reel">
+          <figure><video src="video/IMG_6187.mp4" poster="video/IMG_6187.webp" controls playsinline preload="none" aria-label="Through the lens: the menu floating over the hand"></video></figure>
+          <figure><video src="video/IMG_6189.mp4" poster="video/IMG_6189.webp" controls playsinline preload="none" aria-label="Through the lens: drawing flowers into the room"></video></figure>
+          <figure><video src="video/IMG_6186.mp4" poster="video/IMG_6186.webp" controls playsinline preload="none" aria-label="Through the lens: stamps building up"></video></figure>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- EXHIBITION -->
-      <section class="dr-section" id="exhibition">
-        <p class="label">05 · Exhibition</p>
-        <h2>The installation</h2>
-        <p>The booth was kept minimal: a table with the open sketchbook, the glasses and a lamp, and a large monitor showing what the visitor was drawing. The sketchbook mattered as much as the screen: visitors could see the original pencil drawings sitting next to the same drawings floating in the air.</p>
-        <div class="dr-grid">
-          <figure><a href="photos/IMG_6181.jpg"><img src="photos/IMG_6181-web.webp" alt="The AR glasses resting on the open sketchbook page of flower drawings" loading="lazy"></a><figcaption>The glasses on the sketchbook page.</figcaption></figure>
-          <figure><a href="photos/IMG_6182.jpg"><img src="photos/IMG_6182-web.webp" alt="Booth table with sketchbook, glasses and lamp in front of the monitor showing the spectator view" loading="lazy"></a><figcaption>The booth: sketchbook, glasses and spectator monitor.</figcaption></figure>
-          <figure><a href="photos/IMG_9474.jpg"><img src="photos/IMG_9474-web.webp" alt="David beside the booth with a large flower drawing on the monitor" loading="lazy"></a><figcaption>Booth with a finished bloom on the monitor.</figcaption></figure>
-          <figure><a href="photos/IMG_9470.jpg"><img src="photos/IMG_9470-web.webp" alt="Wall label reading David Noh, Drawingroom" loading="lazy"></a><figcaption>The label: "An AR drawing tool that lets users play with the artist's drawings as though they were a kid again."</figcaption></figure>
-          <figure><a href="photos/IMG_9472.jpg"><img src="photos/IMG_9472-web.webp" alt="The booth with a flower on the monitor and the sketchbook on the table" loading="lazy"></a><figcaption>Between visitors.</figcaption></figure>
-          <figure><a href="photos/IMG_9490.jpg"><img src="photos/IMG_9490-web.webp" alt="Wide view of the exhibition space" loading="lazy"></a><figcaption>The exhibition space.</figcaption></figure>
+    <!-- 05 EXHIBITION -->
+    <section class="dr-section" id="exhibition">
+      <div class="container">
+        <div class="dr-head"><span class="dr-num">05</span><h2>Exhibition</h2></div>
+        <p class="dr-line">Class show, December 11, 2026. A table, my sketchbook, the glasses, and a monitor showing what each visitor was drawing.</p>
+        <div class="dr-mosaic">
+          <img class="dr-deco" src="stamps/daisy.webp" alt="" style="width:110px;right:-34px;top:-48px;--r:14deg" loading="lazy">
+          <img class="dr-deco" src="stamps/pansy.webp" alt="" style="width:84px;left:-30px;bottom:-34px;--r:-12deg" loading="lazy">
+          <div class="dr-grid">
+            <a class="g-a" href="photos/IMG_9462.jpg"><img src="photos/IMG_9462-web.webp" alt="A visitor wearing the AR glasses pinches the air while the monitor shows the flowers they are drawing" style="--focus:50% 42%" loading="lazy"></a>
+            <a class="g-b" href="photos/IMG_6181.jpg"><img src="photos/IMG_6181-web.webp" alt="The AR glasses resting on the open sketchbook page of flower drawings" loading="lazy"></a>
+            <a href="photos/IMG_9470.jpg"><img src="photos/IMG_9470-web.webp" alt="Wall label reading David Noh, Drawingroom: an AR drawing tool that lets users play with the artist's drawings as though they were a kid again" style="--focus:60% 70%" loading="lazy"></a>
+            <a href="photos/IMG_9484.jpg"><img src="photos/IMG_9484-web.webp" alt="A visitor in the glasses while the monitor shows an intro card" style="--focus:70% 45%" loading="lazy"></a>
+            <a href="photos/IMG_6182.jpg"><img src="photos/IMG_6182-web.webp" alt="Booth table with sketchbook, glasses and lamp in front of the monitor" style="--focus:50% 40%" loading="lazy"></a>
+            <a href="photos/IMG_9449.jpg"><img src="photos/IMG_9449-web.webp" alt="A visitor wearing the glasses reaching out with both hands" style="--focus:50% 42%" loading="lazy"></a>
+            <a href="photos/IMG_9465.jpg"><img src="photos/IMG_9465-web.webp" alt="A visitor drawing a cluster of flowers shown on the monitor" style="--focus:40% 45%" loading="lazy"></a>
+            <a href="photos/IMG_9474.jpg"><img src="photos/IMG_9474-web.webp" alt="David beside the booth with a large flower drawing on the monitor" style="--focus:50% 40%" loading="lazy"></a>
+          </div>
         </div>
 
-        <h2 style="margin-top:3rem">People drawing</h2>
-        <p>Each visitor went through the intro cards, picked drawings from the treasure box and built their own composition, while the people waiting watched it grow on the monitor.</p>
-        <div class="dr-grid">
-          <figure><a href="photos/IMG_9447.jpg"><img src="photos/IMG_9447-web.webp" alt="David helping a visitor put on the glasses" loading="lazy"></a><figcaption>Getting a visitor set up.</figcaption></figure>
-          <figure><a href="photos/IMG_9449.jpg"><img src="photos/IMG_9449-web.webp" alt="A visitor wearing the glasses reaching out with both hands" loading="lazy"></a><figcaption>First pinches.</figcaption></figure>
-          <figure><a href="photos/IMG_9484.jpg"><img src="photos/IMG_9484-web.webp" alt="A visitor in the glasses while the monitor shows an intro card reading your left hand holds the menu" loading="lazy"></a><figcaption>The intro cards on the spectator monitor.</figcaption></figure>
-          <figure><a href="photos/IMG_9485.jpg"><img src="photos/IMG_9485-web.webp" alt="A visitor holding up their left hand to open the menu" loading="lazy"></a><figcaption>Holding up the left hand to open the menu.</figcaption></figure>
-          <figure><a href="photos/IMG_9450.jpg"><img src="photos/IMG_9450-web.webp" alt="A visitor drawing while the monitor shows the composition" loading="lazy"></a><figcaption>Drawing while the crowd watches the monitor.</figcaption></figure>
-          <figure><a href="photos/IMG_9452.jpg"><img src="photos/IMG_9452-web.webp" alt="A visitor drawing with the monitor showing flowers" loading="lazy"></a><figcaption>Flowers building up on screen.</figcaption></figure>
-          <figure><a href="photos/IMG_9454.jpg"><img src="photos/IMG_9454-web.webp" alt="A visitor drawing at the booth" loading="lazy"></a><figcaption>Drawing at the booth.</figcaption></figure>
-          <figure><a href="photos/IMG_9456.jpg"><img src="photos/IMG_9456-web.webp" alt="Visitors gathered at the booth" loading="lazy"></a><figcaption>Visitors waiting their turn.</figcaption></figure>
-          <figure><a href="photos/IMG_9459.jpg"><img src="photos/IMG_9459-web.webp" alt="A visitor in the glasses with David watching" loading="lazy"></a><figcaption>Drawing with guidance.</figcaption></figure>
-          <figure><a href="photos/IMG_9461.jpg"><img src="photos/IMG_9461-web.webp" alt="A visitor drawing with the spectator view on the monitor" loading="lazy"></a><figcaption>Spectator view of a visitor's drawing.</figcaption></figure>
-          <figure><a href="photos/IMG_9462.jpg"><img src="photos/IMG_9462-web.webp" alt="A visitor pinching the air with flowers on the monitor" loading="lazy"></a><figcaption>Placing a stamp.</figcaption></figure>
-          <figure><a href="photos/IMG_9464.jpg"><img src="photos/IMG_9464-web.webp" alt="A visitor drawing with a large daisy on the monitor" loading="lazy"></a><figcaption>A daisy on the spectator view.</figcaption></figure>
-          <figure><a href="photos/IMG_9465.jpg"><img src="photos/IMG_9465-web.webp" alt="A visitor drawing a cluster of flowers" loading="lazy"></a><figcaption>A cluster of blooms.</figcaption></figure>
-          <figure><a href="photos/IMG_9466.jpg"><img src="photos/IMG_9466-web.webp" alt="A visitor drawing with two flower clusters on the monitor" loading="lazy"></a><figcaption>Two clusters side by side.</figcaption></figure>
-          <figure><a href="photos/IMG_9468.jpg"><img src="photos/IMG_9468-web.webp" alt="A visitor drawing a large flower" loading="lazy"></a><figcaption>One large flower.</figcaption></figure>
-          <figure><a href="photos/IMG_9471.jpg"><img src="photos/IMG_9471-web.webp" alt="The booth seen past the wall label with a visitor drawing" loading="lazy"></a><figcaption>The label and a visitor at work.</figcaption></figure>
-          <figure><a href="photos/IMG_9486.jpg"><img src="photos/IMG_9486-web.webp" alt="A visitor drawing at the booth seen from behind" loading="lazy"></a><figcaption>Drawing in the space in front of the booth.</figcaption></figure>
-          <figure><a href="photos/IMG_9488.jpg"><img src="photos/IMG_9488-web.webp" alt="A visitor reaching out to draw" loading="lazy"></a><figcaption>Reaching into the drawing.</figcaption></figure>
+        <p class="label dr-sub">At the show</p>
+        <div class="dr-reel" style="--n:4">
+          <figure><span class="dr-tag">8 min in 80 sec</span><video src="video/IMG_9469_timelapse.mp4" poster="video/IMG_9469_timelapse.webp" controls playsinline preload="none" aria-label="Timelapse of visitors taking turns drawing at the booth"></video></figure>
+          <figure><video src="video/IMG_9489.mp4" poster="video/IMG_9489.webp" controls playsinline preload="none" aria-label="A visitor drawing at the booth"></video></figure>
+          <figure><video src="video/IMG_6185.mp4" poster="video/IMG_6185.webp" controls playsinline preload="none" aria-label="Flowers appearing on the spectator monitor"></video></figure>
+          <figure><video src="video/IMG_6184.mp4" poster="video/IMG_6184.webp" controls playsinline preload="none" aria-label="Scanning a drawing from the sketchbook page"></video></figure>
         </div>
-        <div class="dr-grid wide">
-          <figure><a href="photos/IMG_9444.jpg"><img src="photos/IMG_9444-web.webp" alt="Visitors moving through the show" loading="lazy"></a><figcaption>The show floor.</figcaption></figure>
-          <figure><a href="photos/IMG_9480.jpg"><img src="photos/IMG_9480-web.webp" alt="Group photo of the class at the exhibition" loading="lazy"></a><figcaption>The class at the show.</figcaption></figure>
-        </div>
-        <p class="dr-note" style="margin-top:1rem">Click any photo for the full-resolution version.</p>
-      </section>
+      </div>
+    </section>
 
-      <!-- VIDEOS -->
-      <section class="dr-section" id="videos">
-        <p class="label">06 · Video</p>
-        <h2>At the show</h2>
-        <figure class="dr-figure" style="max-width:520px">
-          <video src="video/IMG_9469_timelapse.mp4" poster="video/IMG_9469_timelapse.webp" controls playsinline preload="none" style="aspect-ratio:9/16;object-fit:cover"></video>
-          <figcaption>About eight minutes at the booth, sped up 6×: visitors taking turns drawing.</figcaption>
-        </figure>
-        <div class="dr-vids">
-          <figure>
-            <video src="video/IMG_9489.mp4" poster="video/IMG_9489.webp" controls playsinline preload="none"></video>
-            <figcaption>A visitor drawing at the booth.</figcaption>
-          </figure>
-          <figure>
-            <video src="video/IMG_6184.mp4" poster="video/IMG_6184.webp" controls playsinline preload="none"></video>
-            <figcaption>Scanning from the sketchbook page.</figcaption>
-          </figure>
-          <figure>
-            <video src="video/IMG_6185.mp4" poster="video/IMG_6185.webp" controls playsinline preload="none"></video>
-            <figcaption>A bloom of flowers appearing on the spectator monitor.</figcaption>
-          </figure>
-          <figure>
-            <video src="video/IMG_6179.mp4" poster="video/IMG_6179.webp" controls playsinline preload="none"></video>
-            <figcaption>The booth with the spectator view live.</figcaption>
-          </figure>
-        </div>
-        <figure class="dr-figure">
-          <video src="video/IMG_6180.mp4" poster="video/IMG_6180.webp" controls playsinline preload="none"></video>
-          <figcaption>The booth, wide.</figcaption>
-        </figure>
-      </section>
+    <!-- 06 REFLECTION -->
+    <section class="dr-section" id="reflection">
+      <div class="container">
+        <div class="dr-head"><span class="dr-num">06</span><h2>What drawing taught me</h2></div>
+        <ul class="dr-notes">
+          <li>
+            <img src="stamps/stem.webp" alt="" style="--r:-8deg" loading="lazy">
+            <p>Some drawings are stamps. Some are trails.<small>A daisy looks finished alone. A stem only makes sense once it repeats into a vine.</small></p>
+          </li>
+          <li>
+            <img src="stamps/bloom.webp" alt="" style="--r:10deg" loading="lazy">
+            <p>Paper decided the look before code did.<small>The cutout tests set the style, and the sketchbook page itself became the marker the glasses scan.</small></p>
+          </li>
+          <li>
+            <img src="stamps/poppy.webp" alt="" style="--r:-12deg" loading="lazy">
+            <p>Walk around a drawing and depth becomes part of it.<small>What looks flat from the front turns into layers and gaps from the side.</small></p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      <!-- REFLECTION -->
-      <section class="dr-section" id="reflection">
-        <p class="label">07 · Reflection</p>
-        <h2>What drawing taught me</h2>
-        <div class="dr-prose">
-          <p>Drawing did most of the thinking in this project. The app only made sense once I had drawn the motifs and seen which ones held up when repeated. A drawing that looks finished on its own, like the daisy, works best as a single stamp. A drawing that feels incomplete, like the stem, becomes interesting when it repeats, because the repetition finishes it. That changed how I drew the final page: some shapes were made to stand alone and some were made to be chained.</p>
-          <p>Making things by hand also kept the project grounded. The paper cutouts from Drawing 11 decided the look before any code existed, and the sketchbook on the table at the show reminded people that every mark in the air started as pencil on paper. Even the scan feature was solved with a drawing: the sketchbook page itself became the marker the glasses look for.</p>
-          <p>Putting it in front of people showed me what changes when a drawing can be walked around. A composition that looks flat from where you placed it turns into layers and gaps from the side, so depth becomes part of the drawing in a way it never is on paper. What I wanted to keep was the intimacy of a sketchbook: the drawings should feel like small things you've been handed and get to arrange, more like a collection of trinkets than a digital effect.</p>
-          <p>If I keep developing Drawingroom, the next step is real scanning, so a visitor can draw something on paper at the booth and draw with it in the air a minute later.</p>
-        </div>
-      </section>
-
+    <div class="container dr-end">
+      <a href="../XR/index.html">&larr; XR</a>
+      <a href="#top">Back to top</a>
     </div>
   </main>
 
@@ -279,5 +439,114 @@
       <p>&copy; 2026 David Noh</p>
     </div>
   </footer>
+
+  <script>
+  (function () {
+    var hero = document.querySelector('.dr-hero');
+    var room = document.querySelector('.dr-room');
+    if (!hero || !room) return;
+
+    var ratio = { flower: 1.06, daisy: .98, sprig: 1.02, poppy: 1.03, pansy: .97, stem: .66, leaf: 1.87, bloom: .99 }; // h / w
+    var cur = 'daisy', mode = 'stamp', groups = [], MAX = 240;
+
+    function put(x, y, name, w, rot, unit, seedDelay) {
+      var im = new Image();
+      im.src = 'stamps/' + name + '.webp';
+      im.alt = '';
+      im.className = 'dr-stamp' + (seedDelay != null ? ' is-seed' : '');
+      im.style.left = x + unit;
+      im.style.top = y + unit;
+      im.style.width = w + 'px';
+      im.style.setProperty('--r', rot + 'deg');
+      im.style.setProperty('--b', Math.min(1, .72 + w / 400));
+      if (seedDelay != null) im.style.setProperty('--delay', seedDelay + 's');
+      room.appendChild(im);
+      return im;
+    }
+    function count() { return groups.reduce(function (n, g) { return n + g.length; }, 0); }
+    function trim() {
+      while (count() > MAX && groups.length) {
+        var g = groups[0], el = g.shift();
+        if (el) el.remove();
+        if (!g.length) groups.shift();
+      }
+    }
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function baseW(name) {
+      var s = Math.max(.6, Math.min(1, hero.clientWidth / 1100));
+      var w = rnd(84, 150) * s;
+      return ratio[name] > 1.4 ? w * .5 : w;
+    }
+
+    // a first bouquet, so the room isn't empty
+    var wide = hero.clientWidth > 820;
+    var seeds = wide ? [
+      ['stem', 77, 66, 170, -62], ['stem', 84, 66, 150, -30], ['stem', 70, 66, 150, -96],
+      ['leaf', 64, 62, 56, -58], ['leaf', 90, 60, 60, 52],
+      ['daisy', 77, 36, 190, -8], ['bloom', 63, 40, 140, 14], ['poppy', 90, 36, 140, -10],
+      ['flower', 70, 22, 110, 12], ['pansy', 84, 19, 96, 18], ['sprig', 60, 58, 58, -6], ['sprig', 95, 17, 54, 10]
+    ] : [
+      ['stem', 52, 65, 102, -62], ['stem', 62, 65, 93, -30], ['stem', 42, 65, 93, -96],
+      ['leaf', 24, 61, 34, -58], ['leaf', 80, 61, 35, 52],
+      ['daisy', 52, 50, 110, -8], ['bloom', 26, 51, 81, 14], ['poppy', 78, 50, 83, -10],
+      ['flower', 40, 41, 64, 12], ['pansy', 66, 40, 57, 18]
+    ];
+    groups.push(seeds.map(function (s, i) { return put(s[1], s[2], s[0], s[3], s[4], '%', i * .06); }));
+
+    function pos(e) { var r = room.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    function onUi(e) { return e.target.closest && e.target.closest('button, a'); }
+
+    hero.addEventListener('click', function (e) {
+      if (onUi(e) || mode !== 'stamp') return;
+      var p = pos(e);
+      groups.push([put(p.x, p.y, cur, baseW(cur), rnd(-28, 28), 'px')]);
+      trim();
+    });
+
+    var stroke = null, last = null, w = 0;
+    hero.addEventListener('pointerdown', function (e) {
+      if (onUi(e) || mode !== 'trail' || e.button > 0) return;
+      var p = pos(e);
+      w = baseW(cur) * .7;
+      stroke = [put(p.x, p.y, cur, w, rnd(-20, 20), 'px')];
+      groups.push(stroke); last = p;
+      try { hero.setPointerCapture(e.pointerId); } catch (_) {}
+      e.preventDefault();
+    });
+    hero.addEventListener('pointermove', function (e) {
+      if (!stroke) return;
+      var p = pos(e), dx = p.x - last.x, dy = p.y - last.y;
+      var gap = Math.max(26, w * (ratio[cur] > 1.4 ? 1.2 : .62));
+      if (dx * dx + dy * dy < gap * gap) return;
+      // the drawing turns to follow your hand, like in the glasses
+      var a = Math.atan2(dy, dx) * 180 / Math.PI + (cur === 'stem' ? 28 : 90);
+      stroke.push(put(p.x, p.y, cur, w, a, 'px'));
+      last = p; trim();
+    });
+    function end() { stroke = null; }
+    hero.addEventListener('pointerup', end);
+    hero.addEventListener('pointercancel', end);
+
+    document.querySelectorAll('.dr-pick').forEach(function (b) {
+      b.addEventListener('click', function () {
+        cur = b.dataset.pick;
+        document.querySelectorAll('.dr-pick').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      });
+    });
+    document.querySelectorAll('.dr-tools [data-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        mode = b.dataset.mode;
+        hero.classList.toggle('is-trail', mode === 'trail');
+        document.querySelectorAll('.dr-tools [data-mode]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      });
+    });
+    document.querySelector('[data-act="undo"]').addEventListener('click', function () {
+      var g = groups.pop(); if (g) g.forEach(function (el) { el.remove(); });
+    });
+    document.querySelector('[data-act="clear"]').addEventListener('click', function () {
+      groups = []; room.textContent = '';
+    });
+  })();
+  </script>
 </body>
 </html>

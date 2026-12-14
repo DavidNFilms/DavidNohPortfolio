@@ -153,6 +153,12 @@ function main() {
   for (const p of projects) {
     const list = bySection[p.section] || [];
     const i = list.indexOf(p);
+    // a project with `link:` points its card at a hand-built page instead
+    if (p.link) {
+      sitemap.push({ url: '/' + p.link, date: p.date });
+      console.log(`link   ${p.link}   (${p.section})`);
+      continue;
+    }
     writePage(`projects/${p.slug}.html`, renderProject(p, list[i - 1], list[i + 1]));
     sitemap.push({ url: `/projects/${p.slug}.html`, date: p.date });
     console.log(`page   projects/${p.slug}.html   (${p.type} · ${p.section})`);
@@ -451,7 +457,7 @@ function cardsHtml(items, prefix, section) {
     const img = p.cover
       ? `<img src="${esc(imgSrc(p.cover, 'w960', prefix))}" alt="" loading="lazy" decoding="async" data-sizes="${sizes}" />`
       : '';
-    return `<a class="work-card reveal" href="${prefix}projects/${p.slug}.html" data-category="${esc(slugify(p.category))}">
+    return `<a class="work-card reveal" href="${prefix}${p.link || `projects/${p.slug}.html`}" data-category="${esc(slugify(p.category))}">
             <span class="work-media${p.type === 'video' ? ' is-video' : ''}">${img}</span>
             <span class="work-num">${num}</span>
             <span class="work-title">${esc(p.title)}</span>
@@ -679,6 +685,7 @@ function parseProject(file) {
     subphotos: captioned(data.subphoto),
     gallery:   captioned(data.gallery),
     video,
+    link:      String(data.link || '').trim().replace(/^\/+/, ''),
     body,
     bodyHtml:  mdBody(body),
   };
@@ -884,7 +891,7 @@ function renderProject(p, newer, older) {
     </section>` : '';
 
   const pagerLink = (q, dir, label) => q
-    ? `<a class="pager-link pager-${dir}" href="${q.slug}.html" rel="${dir}"><span class="pager-label">${label}</span><span class="pager-title">${esc(q.title)}</span></a>`
+    ? `<a class="pager-link pager-${dir}" href="${q.link ? '../' + q.link : q.slug + '.html'}" rel="${dir}"><span class="pager-label">${label}</span><span class="pager-title">${esc(q.title)}</span></a>`
     : `<span class="pager-link pager-${dir} is-empty"></span>`;
   const pager = `
     <nav class="project-pager" aria-label="More ${esc(backLabel.toLowerCase())} projects">

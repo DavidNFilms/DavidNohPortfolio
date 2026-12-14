@@ -91,6 +91,7 @@ into styled pages by one command. No web knowledge required.
    | `subphoto` | *(optional)* a featured image under the description, or a captioned "Behind the Scenes" list — see below |
    | `gallery`  | *(optional)* a list of extra photos. Add ` | caption` after a path to describe it (used as alt text and in the full-screen viewer) |
    | `video`    | *(video projects only)* a video link — see options below         |
+   | `link`     | *(optional)* the card opens this hand-built page (e.g. `drawingroom-final-5c1e7a/`) instead of a generated project page |
    | `aspect`   | *(optional, video)* the film's shape: `9:16` vertical, `1:1`, `4:3`, `2.39:1`… Default `16:9` (Instagram and YouTube Shorts default to `9:16`). The player always fits the screen. |
 
    Anything you type below the second `---` is the description. Blank lines

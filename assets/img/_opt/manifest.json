@@ -183,6 +183,19 @@
    1280
   ]
  },
+ "assets/img/Projects/drawingroom/cover.jpg": {
+  "fp": "367809:8bbd298bbb6341a0",
+  "base": "assets/img/_opt/Projects/drawingroom/cover",
+  "width": 1800,
+  "height": 1125,
+  "widths": [
+   160,
+   480,
+   960,
+   1600,
+   1800
+  ]
+ },
  "assets/img/hero.jpg": {
   "fp": "1622907:b196c3fc7c8319b1",
   "base": "assets/img/_opt/hero",
