@@ -5,8 +5,8 @@ section:      films          # photos | films | xr  (which portfolio it appears 
 category:     Event Recap
 date:         2026-12-15     # YYYY-MM-DD — newest projects list first
 
-# Blank: the builder uses the YouTube video's own thumbnail.
-cover:
+# Cover frame (also the section thumbnail).
+cover:        assets/img/Projects/covers/pif-2026-recap.jpg
 
 # Optional featured "subphoto" shown large under the description.
 subphoto:

@@ -171,6 +171,19 @@
    1600
   ]
  },
+ "assets/img/Projects/covers/pif-2026-recap.jpg": {
+  "fp": "191416:59e816a17596031b",
+  "base": "assets/img/_opt/Projects/covers/pif-2026-recap",
+  "width": 2400,
+  "height": 1350,
+  "widths": [
+   160,
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
  "assets/img/Projects/covers/sports-reel-2024.jpg": {
   "fp": "132081:752ed129ed5030bf",
   "base": "assets/img/_opt/Projects/covers/sports-reel-2024",
