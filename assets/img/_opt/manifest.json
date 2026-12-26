@@ -134,6 +134,19 @@
    1920
   ]
  },
+ "assets/img/Projects/covers/dr-missions.jpg": {
+  "fp": "585092:453f5bfc7c14896d",
+  "base": "assets/img/_opt/Projects/covers/dr-missions",
+  "width": 2400,
+  "height": 1600,
+  "widths": [
+   160,
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
  "assets/img/Projects/covers/fallout.jpg": {
   "fp": "44964:5814e6a0c79bc840",
   "base": "assets/img/_opt/Projects/covers/fallout",
@@ -372,6 +385,9 @@
  "og:assets/img/Projects/covers/charming-commercial.jpg": {
   "fp": "142405:c2827c4daf41db8f"
  },
+ "og:assets/img/Projects/covers/dr-missions.jpg": {
+  "fp": "585092:453f5bfc7c14896d"
+ },
  "og:assets/img/Projects/covers/fallout.jpg": {
   "fp": "44964:5814e6a0c79bc840"
  },
@@ -380,6 +396,9 @@
  },
  "og:assets/img/Projects/covers/medical-malfeasance.jpg": {
   "fp": "136924:f1aca1014e9bd49c"
+ },
+ "og:assets/img/Projects/covers/pif-2026-recap.jpg": {
+  "fp": "191416:59e816a17596031b"
  },
  "og:assets/img/Projects/covers/sports-reel-2024.jpg": {
   "fp": "132081:752ed129ed5030bf"

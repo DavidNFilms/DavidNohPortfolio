@@ -29,7 +29,7 @@ subphoto:     assets/img/Projects/Subphotos/honduras-missions-2025-sub.jpg
 #   - a local file:                 assets/img/projects/foo/clip.mp4
 # When present, the video becomes the main element of the page and
 # `cover` is used only as the thumbnail on the section page.
-video:        https://drive.google.com/file/d/1hYiXtK4_eIlv7SexODGKSR6ghGABskD7/view?usp=sharing
+video:        assets/video/honduras-missions-2025.mp4
 ---
 
 <!--
